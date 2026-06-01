@@ -1,4 +1,4 @@
-# PDF Generator Microservice
+# PDF Generator Service
 **Project:** Amplex | **Team:** 4seer Technologies
 
 Standalone FastAPI microservice for generating quotation PDFs.
@@ -9,6 +9,7 @@ Standalone FastAPI microservice for generating quotation PDFs.
 
 ```bash
 # 1. Clone and enter the project
+git clone <repo-url>
 cd pdf-generator-service
 
 # 2. Create virtual environment
@@ -74,13 +75,13 @@ app/
 ├── schemas/
 │   └── quotation.py  ← Pydantic models = API contract
 ├── services/
-│   └── pdf_service.py← Business logic: HTML rendering + PDF generation
-├── templates/
-│   └── quotation.html← Jinja2 HTML template (styled, print-ready)
+│   └── pdf_service.py← Business logic: ReportLab PDF generation
 └── utils/
-    ├── logger.py     ← Structured logging setup
-    ├── response.py   ← Standard success/error response shapes
-    └── exceptions.py ← Custom exception hierarchy
+    ├── correlation.py ← Correlation ID middleware and logging filter
+    ├── exceptions.py  ← Custom exception hierarchy
+    ├── limiter.py     ← Rate limiter configuration
+    ├── logger.py      ← Structured logging setup
+    └── response.py    ← Standard success/error response shapes
 tests/
 ├── test_health.py
 ├── test_schemas.py
