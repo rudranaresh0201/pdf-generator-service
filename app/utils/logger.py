@@ -39,9 +39,8 @@ def setup_logging() -> None:
     root.addHandler(handler)
 
     if settings.is_production:
-        logging.getLogger("weasyprint").setLevel(logging.WARNING)
         logging.getLogger("fontTools").setLevel(logging.WARNING)
 
     logging.getLogger(__name__).info(
-        f"Logging initialised | level={settings.LOG_LEVEL} | env={settings.ENV}"
+        f"Logging initialized | level={settings.LOG_LEVEL} | env={settings.ENV}"
     )
